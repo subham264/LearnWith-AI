@@ -11,7 +11,7 @@ import { getCurrentUser } from "./services/api.js";
 import { useDispatch, useSelector } from "react-redux";
 import { Navigate } from "react-router-dom";
 
-export const serverUrl = "  https://learnwith-aiserver.onrender.com";
+export const serverUrl = "https://learnwith-aiserver.onrender.com";
 
 function App() {
   const dispatch = useDispatch();
