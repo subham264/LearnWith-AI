@@ -2,7 +2,7 @@ import Notes from "../models/notes.model.js";
 import UserModel from "../models/user.model.js";
 import { generateGeminiResponse } from "../services/gemini.services.js";
 import { generatePhotoFromPrompt } from "../services/unsplash.services.js";
-import { buildPrompt } from "../utils/promptBuilder.js";
+import { buildPrompt } from "../utils/PromptBuilder.js";
 
 export const generateNotes = async (req, res) => {
   try {
