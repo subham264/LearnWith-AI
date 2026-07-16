@@ -31,7 +31,7 @@ const TopicForm = ({ setResult, setLoading, loading, setError }) => {
         topic,
         classLevel,
         examType,
-        revisonMode: revisionMode,
+        revisionMode: revisionMode,
         includeDiagram: includeDiagrams,
         includeChart,
         includePhoto,
