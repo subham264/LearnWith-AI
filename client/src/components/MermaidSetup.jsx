@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import mermaid from "mermaid/dist/mermaid.esm.min.mjs";
+import mermaid from "mermaid";
 
 mermaid.initialize({
   startOnLoad: false,
