@@ -6,6 +6,10 @@ import { buildPrompt } from "../utils/PromptBuilder.js";
 
 export const generateNotes = async (req, res) => {
   try {
+    console.log("========== GENERATE NOTES ==========");
+    console.log("USER ID:", req.userId);
+    console.log("BODY:", req.body);
+
     const {
       topic,
       classLevel,
@@ -85,8 +89,10 @@ export const generateNotes = async (req, res) => {
       photoUrl, // NEW
     });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({
+    console.log("========== GENERATE NOTES ERROR ==========");
+    console.log(error);
+
+    return res.status(500).json({
       error: "AI generation failed",
       message: error.message,
     });
