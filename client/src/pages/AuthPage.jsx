@@ -1,0 +1,167 @@
+import React from "react";
+import { FcGoogle } from "react-icons/fc";
+import { motion } from "framer-motion";
+import { auth, provider } from "../utils/firebase.js";
+import { signInWithPopup } from "firebase/auth";
+import axios from "axios";
+import { useDispatch } from "react-redux";
+import { serverUrl } from "../App.jsx";
+import { setUserData } from "../redux/userSlice.js";
+
+function AuthPage() {
+  const dispatch = useDispatch();
+
+  const handleGoogleAuth = async () => {
+    try {
+      const response = await signInWithPopup(auth, provider);
+      const User = response.user;
+      const name = User.displayName;
+      const email = User.email;
+
+      const result = await axios.post(
+        serverUrl + "/api/auth/google",
+        {
+          name,
+          email,
+        },
+        {
+          withCredentials: true,
+        },
+      );
+      dispatch(setUserData(result.data));
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  return (
+    <div className="min-h-screen overflow-hidden bg-white text-black px-8">
+      <motion.header
+        initial={{ opacity: 0, y: -15 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.1 }}
+        className="max-w-7xl mx-auto mt-8
+          rounded-2xl bg-black/80 backdrop-blur-xl
+          border border-white/10
+          px-8 py-6 shadow-[0_20px_45px_rgba(0,0,0,0.6)]"
+      >
+        <h1
+          className="text-2xl font-bold bg-gradient-to-r from-white via-gray-300 to-white
+            bg-clip-text text-transparent"
+        >
+          LearnWithAi
+        </h1>
+        <p className="text-sm text-gray-300 mt-1">
+          Ai-Powered notes & revision
+        </p>
+      </motion.header>
+
+      <main className="max-w-7xl mx-auto py-10 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+        {/* LEFT CONTENT */}
+        <motion.div
+          initial={{ opacity: 0, x: -60 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.7 }}
+        >
+          <h1
+            className="text-5xl lg:text-6xl font-extrabold leading-tight
+              bg-gradient-to-br from-gray-900 via-gray-600 to-gray-900
+              bg-clip-text text-transparent"
+          >
+            Unlock Smart <br /> AI Notes
+          </h1>
+          <motion.button
+            onClick={handleGoogleAuth}
+            whileHover={{
+              y: -10,
+              rotateX: 8,
+              rotateY: -8,
+              scale: 1.07,
+            }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ type: "spring", stiffness: "200", damping: "18" }}
+            className="mt-10 px-10 py-3 rounded-xl
+              flex items-center gap-3 bg-gradient-to-br from-black/90 via-black/80 to-black/90
+              border border-white/10
+              text-white font-semibold text-lg
+              shadow-[0_10px_25px_rgba(0,0,0,0.7)]"
+          >
+            <FcGoogle size={22} />
+            Continue with Google
+          </motion.button>
+
+          <p
+            className="mt-6 max-w-xl text-lg bg-gradient-to-br from-gray-700 via-gray-600/80 to-gray-900
+              bg-clip-text text-transparent"
+          >
+            You get <span className="font-bold">1000 Free Credits</span> to
+            create notes, project notes, charts, graphs and download clean PDFs
+            — instantly using AI.
+          </p>
+          <br />
+          <p className="mt-4 text-sm text-gray-500">
+            Start with 1000 free credits. Upgrade anytime for more credits.
+            Instant access.
+          </p>
+        </motion.div>
+
+        {/* RIGHT CONTENT */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <Feature
+            icon="🎁"
+            title="1000 Credits"
+            description="Generate notes without paying"
+          />
+          <Feature icon="📙" title="Exam Notes" description="Revision-ready" />
+          <Feature
+            icon="📁"
+            title="Project Notes"
+            description="Well-structured documentation for assignments & projects"
+          />
+          <Feature
+            icon="📊"
+            title="Charts & Graphs"
+            description="Auto-generated diagrams, charts and flow graphs"
+          />
+          <Feature
+            icon="📩"
+            title="Free PDF Downloads"
+            description="Download clean, printable PDFs instantly"
+          />
+          <Feature
+            icon="🖼️"
+            title="Free Image Downloads"
+            description="Generate Acurate images instantly"
+          />
+        </div>
+      </main>
+    </div>
+  );
+}
+
+function Feature({ icon, title, description }) {
+  return (
+    <motion.div
+      whileHover={{
+        y: -12,
+        rotateX: 8,
+        rotateY: -8,
+        scale: 1.07,
+      }}
+      transition={{ type: "spring", stiffness: "200", damping: "18" }}
+      className="relative rounded-2xl p-6
+        bg-gradient-to-br from-black/90 via-black/80 to-black/90
+        backdrop-blur-2xl border border-white/10
+        shadow-[0_20px_45px_rgba(0,0,0,0.7)] text-white"
+      style={{ transformStyle: "preserve-3d" }}
+    >
+      <div className="relative z-10" style={{ transform: "translateZ(30px)" }}>
+        <div className="text-4xl mb-3">{icon}</div>
+        <h3 className="text-lg font-semibold mb-2">{title}</h3>
+        <p className="text-sm">{description}</p>
+      </div>
+    </motion.div>
+  );
+}
+
+export default AuthPage;
