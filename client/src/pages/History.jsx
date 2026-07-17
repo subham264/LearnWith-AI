@@ -7,6 +7,11 @@ import { useSelector } from "react-redux";
 import { GiHamburgerMenu } from "react-icons/gi";
 import FinalResult from "../components/FinalResult";
 
+const getAuthHeaders = () => {
+  const token = localStorage.getItem("token");
+  return token ? { Authorization: `Bearer ${token}` } : {};
+};
+
 function History() {
   const [topics, setTopics] = useState([]);
   const navigate = useNavigate();
@@ -23,6 +28,7 @@ function History() {
       try {
         const res = await axios.get(serverUrl + "/api/notes/getnotes", {
           withCredentials: true,
+          headers: getAuthHeaders(),
         });
         console.log(res.data);
         setTopics(Array.isArray(res.data) ? res.data : []);
@@ -39,6 +45,7 @@ function History() {
     try {
       const res = await axios.get(serverUrl + `/api/notes/${noteId}`, {
         withCredentials: true,
+        headers: getAuthHeaders(),
       });
 
       setSelectedNote({
