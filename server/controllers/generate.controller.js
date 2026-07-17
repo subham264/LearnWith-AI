@@ -6,10 +6,6 @@ import { buildPrompt } from "../utils/PromptBuilder.js";
 
 export const generateNotes = async (req, res) => {
   try {
-    console.log("========== GENERATE NOTES ==========");
-    console.log("USER ID:", req.userId);
-    console.log("BODY:", req.body);
-
     const {
       topic,
       classLevel,
@@ -19,9 +15,11 @@ export const generateNotes = async (req, res) => {
       includeChart = false,
       includePhoto = false,
     } = req.body;
+
     if (!topic) {
       return res.status(400).json({ message: "Topic is required" });
     }
+
     const user = await UserModel.findById(req.userId);
     if (!user) {
       return res.status(400).json({ message: "user is not found" });
@@ -47,7 +45,6 @@ export const generateNotes = async (req, res) => {
 
     const aiResponse = await generateGeminiResponse(prompt);
 
-    // NEW: generate the photo if requested
     let photoUrl = null;
     if (includePhoto && aiResponse.photoPrompt) {
       try {
@@ -68,7 +65,7 @@ export const generateNotes = async (req, res) => {
       includeChart,
       includePhoto,
       content: aiResponse,
-      photoUrl, // NEW
+      photoUrl,
     });
 
     user.credits -= 10;
@@ -86,14 +83,13 @@ export const generateNotes = async (req, res) => {
       data: aiResponse,
       noteId: notes._id,
       creditsLeft: user.credits,
-      photoUrl, // NEW
+      photoUrl,
     });
   } catch (error) {
-    console.log("========== GENERATE NOTES ERROR ==========");
-    console.log(error);
-
+    console.error(error);
     return res.status(500).json({
-      error: "AI generation failed",
+      error:
+        "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
       message: error.message,
     });
   }
