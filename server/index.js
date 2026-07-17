@@ -22,10 +22,7 @@ app.post(
 
 app.use(
   cors({
-    origin: [
-      "https://learnwith-aiclient-q61v.onrender.com",
-      "http://localhost:5173",
-    ],
+    origin: "https://learnwith-aiclient.onrender.com",
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   }),

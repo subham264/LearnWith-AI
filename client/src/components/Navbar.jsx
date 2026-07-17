@@ -18,11 +18,13 @@ const Navbar = () => {
   const navigate = useNavigate();
 
   const dispatch = useDispatch();
+
   const handleSignOut = async () => {
     try {
       await axios.get(serverUrl + "/api/auth/logOut", {
         withCredentials: true,
       });
+      localStorage.removeItem("token");
       dispatch(setUserData(null));
       navigate("/auth");
     } catch (error) {

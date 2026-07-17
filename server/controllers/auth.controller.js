@@ -6,13 +6,9 @@ export const googleAuth = async (req, res) => {
     const { name, email } = req.body;
     let user = await UserModel.findOne({ email });
     if (!user) {
-      user = await UserModel.create({
-        name,
-        email,
-      });
+      user = await UserModel.create({ name, email });
     }
     let token = await getToken(user._id);
-
     res.cookie("token", token, {
       httpOnly: true,
       secure: true,
@@ -21,9 +17,7 @@ export const googleAuth = async (req, res) => {
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
-    console.log("TOKEN CREATED:", token);
-
-    return res.status(200).json(user);
+    return res.status(200).json({ ...user.toObject(), token });
   } catch (error) {
     return res.status(500).json({ message: `googleSignup Error  ${error}` });
   }
