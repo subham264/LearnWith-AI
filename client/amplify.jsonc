@@ -1,7 +1,7 @@
 {
   "name": "learnwith-ai",
   "deploy": {
-    "install": "npm ci",
+    "install": "npm install",
     "build": "npm run build",
     "output_directory": "dist"
   },
