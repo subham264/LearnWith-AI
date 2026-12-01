@@ -42,7 +42,9 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
-const PORT = process.env.PORT || 5000;
+const endpoint = process.env.AWS_LAMBDA_HTTP_ENDPOINT;
+const [endpointHost, endpointPort] = endpoint ? endpoint.split(":") : [];
+const PORT = Number(endpointPort) || process.env.PORT || 5000;
 
 app.get("/", (req, res) => {
   res.json({ message: "Hello from server!" });
@@ -54,7 +56,13 @@ app.use("/api/notes", notesRouter);
 app.use("/api/pdf", pdfRouter);
 app.use("/api/credits", creditRouter);
 
-app.listen(PORT, () => {
-  console.log(`server is running on Port ${PORT}`);
+const onListen = () => {
+  console.log(`server is running on ${endpointHost || "0.0.0.0"}:${PORT}`);
   connectDB();
-});
+};
+
+if (endpointHost) {
+  app.listen(PORT, endpointHost, onListen);
+} else {
+  app.listen(PORT, onListen);
+}
