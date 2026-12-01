@@ -11,21 +11,29 @@ const isAuth = async (req, res, next) => {
     }
 
     if (!token) {
-      return res.status(400).json({
+      return res.status(401).json({
         message: "Token is not found",
       });
     }
 
     let verifyToken = jwt.verify(token, process.env.JWT_SECRET);
     if (!verifyToken) {
-      return res.status(400).json({
-        message: "user doesn't have valid token",
+      return res.status(401).json({
+        message: "User doesn't have valid token",
       });
     }
 
     req.userId = verifyToken.userId;
     next();
   } catch (error) {
+    if (
+      error.name === "JsonWebTokenError" ||
+      error.name === "TokenExpiredError"
+    ) {
+      return res.status(401).json({
+        message: "Invalid or expired token",
+      });
+    }
     console.log("AUTH ERROR:", error);
     return res.status(500).json({
       message: `is auth error ${error}`,

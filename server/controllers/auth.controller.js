@@ -4,9 +4,12 @@ import { getToken } from "../utils/token.js";
 export const googleAuth = async (req, res) => {
   try {
     const { name, email } = req.body;
+    if (!email) {
+      return res.status(400).json({ message: "Email is required" });
+    }
     let user = await UserModel.findOne({ email });
     if (!user) {
-      user = await UserModel.create({ name, email });
+      user = await UserModel.create({ name: name || "User", email });
     }
     let token = await getToken(user._id);
     res.cookie("token", token, {
