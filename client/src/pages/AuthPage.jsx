@@ -36,23 +36,30 @@ function getReadableAuthError(error) {
 function AuthPage() {
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
+  const [slowServer, setSlowServer] = useState(false);
   const [authError, setAuthError] = useState("");
 
   const completeBackendAuth = async (firebaseUser) => {
     const name = firebaseUser.displayName || "User";
     const email = firebaseUser.email;
 
-    const result = await axios.post(
-      serverUrl + "/api/auth/google",
-      { name, email },
-      { withCredentials: true },
-    );
+    const timer = setTimeout(() => setSlowServer(true), 3500);
+    try {
+      const result = await axios.post(
+        serverUrl + "/api/auth/google",
+        { name, email },
+        { withCredentials: true, timeout: 60000 },
+      );
 
-    if (result.data.token) {
-      localStorage.setItem("token", result.data.token);
+      if (result.data.token) {
+        localStorage.setItem("token", result.data.token);
+      }
+
+      dispatch(setUserData(result.data));
+    } finally {
+      clearTimeout(timer);
+      setSlowServer(false);
     }
-
-    dispatch(setUserData(result.data));
   };
 
   useEffect(() => {
@@ -164,6 +171,12 @@ function AuthPage() {
             {loading ? "Signing in..." : "Continue with Google"}
           </motion.button>
 
+          {loading && slowServer && (
+            <p className="mt-3 text-sm text-gray-600">
+              Waking up server, this can take up to 30 seconds on first load...
+            </p>
+          )}
+
           {authError && (
             <p
               role="alert"
@@ -177,13 +190,13 @@ function AuthPage() {
             className="mt-6 max-w-xl text-lg bg-gradient-to-br from-gray-700 via-gray-600/80 to-gray-900
               bg-clip-text text-transparent"
           >
-            You get <span className="font-bold">1000 Free Credits</span> to
+            You get <span className="font-bold">200 Free Credits</span> to
             create notes, project notes, charts, graphs and download clean PDFs
             — instantly using AI.
           </p>
           <br />
           <p className="mt-4 text-sm text-gray-500">
-            Start with 1000 free credits. Upgrade anytime for more credits.
+            Start with 200 free credits. Upgrade anytime for more credits.
             Instant access.
           </p>
         </motion.div>
@@ -192,7 +205,7 @@ function AuthPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
           <Feature
             icon="🎁"
-            title="1000 Credits"
+            title="200 Credits"
             description="Generate notes without paying"
           />
           <Feature icon="📙" title="Exam Notes" description="Revision-ready" />

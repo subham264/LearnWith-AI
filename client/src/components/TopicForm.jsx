@@ -40,19 +40,12 @@ const TopicForm = ({ setResult, setLoading, loading, setError }) => {
       setResult({
         ...result.data,
         photoUrl: result.photoUrl,
+        noteId: result.noteId,
       });
 
       if (typeof result.creditsLeft === "number") {
         dispatch(updateCredits(result.creditsLeft));
       }
-
-      setClassLevel("");
-      setTopic("");
-      setExamType("");
-      setIncludeChart(false);
-      setIncludePhoto(false);
-      setIncludeDiagrams(false);
-      setRevisionMode(false);
     } catch (error) {
       console.log(error);
 
@@ -131,6 +124,23 @@ const TopicForm = ({ setResult, setLoading, loading, setError }) => {
         value={examType}
       />
 
+      <div className="flex flex-wrap gap-2">
+        {["CBSE", "JEE", "NEET", "University", "Interview"].map((preset) => (
+          <button
+            key={preset}
+            type="button"
+            onClick={() => setExamType(preset)}
+            className={`px-3 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
+              examType === preset
+                ? "bg-white text-black border-white"
+                : "bg-white/10 text-gray-300 border-white/20 hover:bg-white/20"
+            }`}
+          >
+            {preset}
+          </button>
+        ))}
+      </div>
+
       <div className="flex flex-col md:flex-row gap-6">
         <Toggle
           label="Revision Mode"
@@ -148,7 +158,7 @@ const TopicForm = ({ setResult, setLoading, loading, setError }) => {
           onChange={() => setIncludeChart(!includeChart)}
         />
         <Toggle
-          label="Include Images"
+          label="Include Images (+5 credits)"
           checked={includePhoto}
           onChange={() => setIncludePhoto(!includePhoto)}
         />
@@ -169,7 +179,9 @@ const TopicForm = ({ setResult, setLoading, loading, setError }) => {
         }
         `}
       >
-        {loading ? "Generating Notes..." : "Generate Notes"}
+        {loading
+          ? "Generating Notes..."
+          : `Generate Notes (-${includePhoto ? 15 : 10} Credits)`}
       </motion.button>
 
       {loading && (

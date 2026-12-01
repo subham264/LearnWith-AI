@@ -17,7 +17,7 @@ const userSchema = new mongoose.Schema(
     },
     credits: {
       type: Number,
-      default: 1000,
+      default: 200,
       min: 0,
     },
     isCreditAvailable: {

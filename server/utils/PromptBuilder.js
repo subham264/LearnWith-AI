@@ -104,12 +104,14 @@ CHART OBJECT FORMAT:
 
 PHOTO RULES:
 - If INCLUDE PHOTO is YES:
-- Genrated photo must be simple to understan students and for there use .
-  - photoPrompt MUST be a short search-style keyword phrase (3-6 words)
-  - Describe the core visual subject only (e.g. "human heart anatomy diagram")
-  - Do NOT write a full descriptive sentence
+  - photoPrompt MUST be a clear, concise image-generation prompt (5-12 words) for a student-friendly educational diagram or visual illustration (e.g. "labeled anatomical diagram of the human heart chambers and valves")
+  - Keep it clean, textbook-style, and directly relevant to the topic
 - If INCLUDE PHOTO IS NO:
   - photoPrompt MUST be ""
+
+MCQ RULES:
+- Generate 3 to 5 exam-style multiple-choice questions in "mcqs"
+- Each MCQ must have 4 options, a valid 0-based "answerIndex" (0-3), and a brief 1-2 sentence "explanation"
 
 STRICT JSON FORMAT (DO NOT CHANGE):
 
@@ -127,6 +129,14 @@ STRICT JSON FORMAT (DO NOT CHANGE):
     "long": [],
     "diagram": ""
   },
+  "mcqs": [
+    {
+      "question": "string",
+      "options": ["string", "string", "string", "string"],
+      "answerIndex": 0,
+      "explanation": "string"
+    }
+  ],
   "diagram": {
     "type": "flowchart | graph | process",
     "data": ""

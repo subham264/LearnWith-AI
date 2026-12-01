@@ -22,7 +22,8 @@ export const googleAuth = async (req, res) => {
 
     return res.status(200).json({ ...user.toObject(), token });
   } catch (error) {
-    return res.status(500).json({ message: `googleSignup Error  ${error}` });
+    console.error("googleAuth error:", error);
+    return res.status(500).json({ message: "Google authentication failed" });
   }
 };
 
@@ -39,8 +40,9 @@ export const logOut = async (req, res) => {
       message: "Logout Successfully",
     });
   } catch (error) {
+    console.error("logOut error:", error);
     return res.status(500).json({
-      message: `Logout Error ${error}`,
+      message: "Logout failed",
     });
   }
 };

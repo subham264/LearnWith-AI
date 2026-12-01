@@ -20,7 +20,30 @@ function App() {
     getCurrentUser(dispatch);
   }, [dispatch]);
 
-  const { userData } = useSelector((state) => state.user);
+  const { userData, authLoading } = useSelector((state) => state.user);
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-white px-6">
+        <div
+          className="flex flex-col items-center gap-4 rounded-2xl
+            bg-gradient-to-br from-black/90 via-black/80 to-black/90
+            backdrop-blur-2xl border border-white/10
+            px-10 py-8 shadow-[0_20px_45px_rgba(0,0,0,0.65)] text-white"
+        >
+          <div className="h-9 w-9 animate-spin rounded-full border-2 border-white/20 border-t-white" />
+          <div className="text-center">
+            <h1 className="text-xl font-bold bg-gradient-to-r from-white via-gray-300 to-white bg-clip-text text-transparent">
+              LearnWithAi
+            </h1>
+            <p className="mt-1 text-xs text-gray-300">
+              Preparing your workspace...
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <Routes>

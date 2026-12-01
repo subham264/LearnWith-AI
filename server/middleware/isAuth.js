@@ -34,9 +34,9 @@ const isAuth = async (req, res, next) => {
         message: "Invalid or expired token",
       });
     }
-    console.log("AUTH ERROR:", error);
+    console.error("AUTH ERROR:", error);
     return res.status(500).json({
-      message: `is auth error ${error}`,
+      message: "Authentication failed",
     });
   }
 };

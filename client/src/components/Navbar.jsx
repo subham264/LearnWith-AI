@@ -43,8 +43,15 @@ const Navbar = () => {
         shadow-[0_20px_45px_rgba(0,0,0,0.75)]
         flex items-center justify-between px-8 py-4"
     >
-      <div className="flex items-center gap-3">
-        <img src={logo} alt="examnotes" className="w-9 h-9" />
+      <div
+        onClick={() => navigate("/")}
+        className="flex items-center gap-3 cursor-pointer"
+      >
+        <img
+          src={logo}
+          alt="LearnWithAI"
+          className="w-9 h-9 rounded-lg object-contain mix-blend-screen"
+        />
         <span className="text-lg hidden md:block font-semibold text-white">
           Learn<span className="text-gray-400">WithAI</span>
         </span>

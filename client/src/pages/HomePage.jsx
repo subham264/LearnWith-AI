@@ -3,6 +3,7 @@ import Navbar from "../components/Navbar";
 import { motion, transform } from "motion/react";
 import img from "../assets/page.png";
 import Footer from "../components/Footer";
+import StudyTutor from "../components/StudyTutor";
 import { useNavigate } from "react-router-dom";
 
 const HomePage = () => {
@@ -44,8 +45,8 @@ const HomePage = () => {
             bg-gradient-to-br from-gray-700 via-gray-500/80 to-gray-700 bg-clip-text text-transparent
             "
             >
-              Generate exam-focused notes, project documentation,flow diagrams
-              and revision-ready content using AI - faster,cleaner and smarter.
+              Generate exam-focused notes, project documentation, flow diagrams
+              and revision-ready content using AI - faster, cleaner and smarter.
             </motion.p>
           </motion.div>
           <motion.button
@@ -82,8 +83,13 @@ const HomePage = () => {
         </motion.div>
       </section>
 
+      {/* ai study tutor */}
+      <section className="max-w-6xl mx-auto px-8 mt-20">
+        <StudyTutor noteId="home" />
+      </section>
+
       {/* bottom */}
-      <section className="max-w-6xl mx-auto px-8 mt-24 grid grid-cols-1 md:grid-cols-4 gap-10">
+      <section className="max-w-6xl mx-auto px-8 mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         <Feature
           icon="📘"
           title="Exam Notes"
@@ -107,7 +113,7 @@ const HomePage = () => {
         <Feature
           icon="🖼️"
           title="Free Image Downloads"
-          description="Generate Acurate images instantly"
+          description="Generate accurate images instantly"
         />
       </section>
       <Footer />

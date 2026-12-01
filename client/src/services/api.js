@@ -1,6 +1,6 @@
 import axios from "axios";
 import { serverUrl } from "../App";
-import { setUserData } from "../redux/userSlice";
+import { setAuthLoading, setUserData } from "../redux/userSlice";
 
 const getAuthHeaders = () => {
   const token = localStorage.getItem("token");
@@ -16,6 +16,8 @@ export const getCurrentUser = async (dispatch) => {
     dispatch(setUserData(result.data));
   } catch (error) {
     console.log(error);
+  } finally {
+    dispatch(setAuthLoading(false));
   }
 };
 
@@ -36,6 +38,37 @@ export const generateNotes = async (payload) => {
     console.log("STATUS:", error.response?.status);
     throw error;
   }
+};
+
+export const askTutor = async (payload) => {
+  const result = await axios.post(serverUrl + "/api/notes/ask-tutor", payload, {
+    withCredentials: true,
+    headers: getAuthHeaders(),
+    timeout: 25000,
+  });
+  return result.data;
+};
+
+export const getTutorConversation = async (noteId) => {
+  const result = await axios.get(
+    serverUrl + `/api/notes/conversation/${noteId}`,
+    {
+      withCredentials: true,
+      headers: getAuthHeaders(),
+    },
+  );
+  return result.data;
+};
+
+export const clearTutorConversation = async (noteId) => {
+  const result = await axios.delete(
+    serverUrl + `/api/notes/conversation/${noteId}`,
+    {
+      withCredentials: true,
+      headers: getAuthHeaders(),
+    },
+  );
+  return result.data;
 };
 
 export const downloadPdf = async (result) => {
