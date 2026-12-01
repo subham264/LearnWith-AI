@@ -20,17 +20,28 @@ app.post(
   stripeWebhook,
 );
 
+const envOrigins = (process.env.CLIENT_URL || "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
+
 const allowedOrigins = [
   "https://learnwith-aiclient-q61v.onrender.com",
+  "https://learnwith-ai.amplify.app",
+  "https://preview-i7s3--learnwith-ai.amplify.app",
   "http://localhost:5173",
   "http://localhost:3000",
-  process.env.CLIENT_URL,
-].filter(Boolean);
+  ...envOrigins,
+];
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        /^https:\/\/[a-z0-9-]+--learnwith-ai\.amplify\.app$/.test(origin)
+      ) {
         return callback(null, true);
       }
       return callback(new Error("Not allowed by CORS"));
